@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دليل المخيّم — نصائح التخييم والنجاة</title>
@@ -86,6 +87,7 @@ ol.steps li:last-child::after{display:none}
 .box.tip{background:light-dark(#eaf2e3,#22311f);border:1px solid light-dark(#cfe0c1,#36502f)}
 .box.warn{background:light-dark(#fff6dc,#3a3118);border:1px solid light-dark(#f3dd9b,#6a5420)}
 .vids{display:flex;flex-direction:column;gap:8px}
+button.vid{width:100%;font:inherit;text-align:inherit;cursor:pointer;-webkit-appearance:none}
 .vid{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px}
 .vid .pl{width:44px;height:44px;border-radius:12px;background:#e62117;color:#fff;display:grid;place-items:center;flex:none;font-size:16px}
 .vid b{display:block;font-size:14.5px;line-height:1.4}
@@ -604,12 +606,12 @@ function open(k){
     ${t.tip?`<div class="box tip">💡 ${esc(t.tip)}</div>`:""}
     ${t.w?`<div class="box warn">⚠️ ${esc(t.w)}</div>`:""}
     ${t.v.length?`<h4>▶️ ارجع للمقطع</h4>`:""}
-    <div class="vids">${t.v.map(v=>`<a class="vid" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener" data-play="${v.id}"><span class="pl">▶</span><div><b>${esc(v.t)}</b><small>${fmt(v.v)} مشاهدة</small></div><span class="go">${window.EMBED?"▶ شغّل":"شاهد"}</span></a>`).join("")}</div>
+    <div class="vids">${t.v.map(v=>`${window.EMBED?`<button type="button" class="vid" data-play="${v.id}">`:`<a class="vid" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">`}<span class="pl">▶</span><div><b>${esc(v.t)}</b><small>${fmt(v.v)} مشاهدة</small></div><span class="go">${window.EMBED?"▶ شغّل":"شاهد"}</span>${window.EMBED?"</button>":"</a>"}`).join("")}</div>
    </div>`;
   document.getElementById("ov").classList.add("show");
   document.getElementById("sheet").scrollTop=0;
 }
-function play(id){document.getElementById("pvf").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="مقطع يوتيوب"></iframe>`;document.getElementById("pvyt").href="https://www.youtube.com/shorts/"+id;document.getElementById("pv").classList.add("show")}
+function play(id){document.getElementById("pvf").innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="مقطع يوتيوب"></iframe>`;document.getElementById("pvyt").href="https://www.youtube.com/shorts/"+id;document.getElementById("pv").classList.add("show")}
 function stop(){document.getElementById("pvf").innerHTML="";document.getElementById("pv").classList.remove("show")}
 document.addEventListener("click",e=>{
   const pl=e.target.closest("[data-play]");if(pl&&window.EMBED){e.preventDefault();play(pl.dataset.play);return}
