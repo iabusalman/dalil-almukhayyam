@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل المخيّم — نصائح التخييم والنجاة</title>
+<meta name="claude:search" content="كتيب تفاعلي عربي لنصائح التخييم والهايكنق والنجاة في البر، مستقى من مقاطع قصيرة على يوتيوب. يتصفح القارئ النصائح حسب الأقسام (النار، المواقد، الماء، المأوى، العدة) ويبحث فيها ويحفظ المفضلة، وكل نصيحة مشروحة بالأدوات والخطوات مع رابط المقطع. تصميم بألوان الغابة والجمر.">
+<meta name="theme-color" content="#1f2a1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f1e8,#141a14);--paper:light-dark(#fffdf8,#1d251d);--ink:light-dark(#1d241c,#ece6d6);--muted:light-dark(#6b6f62,#a7aa9c);--line:light-dark(#e4ddcc,#2f3a2e);--sand:light-dark(#e9dfc8,#2e3527);
+  --forest:#1f3a2b;--moss:#4d6b3c;--ember:#d9642b;--ember2:#f2a541;--water:#2f7a95;
+  --r:18px;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+a{color:inherit}
+/* Hero */
+.hero{background:radial-gradient(120% 90% at 80% 0%,#3d5c3f 0%,#1f3a2b 55%,#142419 100%);color:#f6efe0;padding:28px 20px 70px;position:relative;overflow:hidden}
+.hero svg.mount{position:absolute;inset:auto 0 0 0;width:100%;height:90px;opacity:.9}
+.hero .wrap{max-width:980px;margin:auto;position:relative;z-index:1}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:13px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:14px 0 8px;font-weight:800}
+.hero h1 span{color:var(--ember2)}
+.hero p{margin:0;max-width:620px;opacity:.88}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font-size:22px;font-weight:800;color:#fff}
+.stat small{opacity:.75;font-size:12px}
+/* Toolbar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{max-width:980px;margin:auto;padding:12px 16px}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.search input{flex:1;border:0;background:transparent;font:inherit;padding:11px 0;outline:0;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:40px;flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);display:flex;gap:6px;align-items:center}
+.chip.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.chip .n{font-size:12px;opacity:.7}
+main{max-width:980px;margin:auto;padding:18px 16px 60px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sec-h .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff}
+.sec-h h2{margin:0;font-size:22px}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(30,40,20,.35)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.num{font-size:12px;color:var(--muted);font-weight:700}
+.card h3{margin:0;font-size:18px;line-height:1.4}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--sand);color:var(--ink)}
+.pill.hot{background:#fde3d3;color:#a43f12}
+.pill.warn{background:#fff1c9;color:#7a5600}
+.fav{border:0;background:transparent;font-size:20px;cursor:pointer;line-height:1;padding:2px;color:#c9bfa6}
+.fav.on{color:var(--ember)}
+/* Sheet */
+.ov{position:fixed;inset:0;background:rgba(15,20,12,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 0 30px;animation:up .25s ease}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sh-head{padding:22px 22px 16px;color:#fff;position:sticky;top:0;z-index:2}
+.sh-head .x{position:absolute;left:14px;top:14px;border:0;background:rgba(255,255,255,.2);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.sh-head h3{margin:6px 0 4px;font-size:22px;line-height:1.35;padding-left:40px}
+.sh-head p{margin:0;opacity:.9;font-size:14.5px}
+.sh-body{padding:4px 22px}
+.sh-body h4{margin:18px 0 8px;font-size:16px;display:flex;gap:8px;align-items:center}
+.mats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.mats li{background:var(--sand);border-radius:10px;padding:4px 10px;font-size:14px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 42px 12px 0;margin-bottom:4px}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+ol.steps li::after{content:"";position:absolute;right:13px;top:30px;bottom:0;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+.box{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.box.tip{background:light-dark(#eaf2e3,#22311f);border:1px solid light-dark(#cfe0c1,#36502f)}
+.box.warn{background:light-dark(#fff6dc,#3a3118);border:1px solid light-dark(#f3dd9b,#6a5420)}
+.vids{display:flex;flex-direction:column;gap:8px}
+.vid{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px}
+.vid .pl{width:44px;height:44px;border-radius:12px;background:#e62117;color:#fff;display:grid;place-items:center;flex:none;font-size:16px}
+.vid b{display:block;font-size:14.5px;line-height:1.4}
+.vid small{color:var(--muted)}
+.vid .go{margin-inline-start:auto;background:#e62117;color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;flex:none}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--sand);display:block;margin-bottom:4px}
+.fig{margin:16px 0 4px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f4efe3}
+.fig img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.fig figcaption{font-size:13px;color:var(--muted);padding:8px 12px;background:var(--paper)}
+.pill.ch{background:transparent;border:1px solid var(--line)}
+.pv{position:fixed;inset:0;z-index:80;background:rgba(8,10,6,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.pv.show{display:flex}
+.pv .frame{width:min(100%,calc((100vh - 140px)*9/16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.pv iframe{width:100%;height:100%;border:0;display:block}
+.pv .row{display:flex;gap:10px}
+.pv button,.pv a{min-height:44px;border-radius:12px;border:0;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pv .cl{background:#fff;color:#111}.pv a{background:#e62117;color:#fff}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{max-width:980px;margin:auto;padding:0 16px 40px;color:var(--muted);font-size:13.5px}
+footer .src{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.c-fire{background:linear-gradient(135deg,#d9642b,#b8401a)}
+.c-stove{background:linear-gradient(135deg,#a8662b,#7a4519)}
+.c-water{background:linear-gradient(135deg,#2f7a95,#1d5469)}
+.c-shelter{background:linear-gradient(135deg,#4d6b3c,#2e4824)}
+.c-gear{background:linear-gradient(135deg,#6a5a8c,#463a63)}
+.c-safety{background:linear-gradient(135deg,#a3852b,#76601a)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">⛺ كتيّب تفاعلي · مستقى من قناتي Serkan Doğada و Sergio Outdoors</span>
+    <h1>دليل <span>المخيّم</span><br>نصائح التخييم والنجاة في البرّ</h1>
+    <p>مهارات عملية لإشعال النار، صنع المواقد، تأمين الماء، وبناء المأوى. كل نصيحة مشروحة بالتفصيل، ومعها لوحة رسومات للخطوات ورابط المقطع الأصلي.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <svg class="mount" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 90 L0 60 L120 25 L210 55 L330 10 L450 58 L560 30 L660 62 L780 18 L900 55 L1010 28 L1100 50 L1200 35 L1200 90Z" style="fill:var(--bg)"/></svg>
+</header>
+
+<div class="bar"><div class="wrap">
+  <label class="search">🔎<input id="q" type="search" placeholder="ابحث: صمغ، خيمة، ماء، شمع، موقد…" autocomplete="off"></label>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<main id="list"></main>
+
+<footer>
+  <div class="src">
+    <b>عن المصدر</b><br>
+    المحتوى مستقى من مقاطع Shorts في قناتي <a href="https://www.youtube.com/@Serkandogada" target="_blank" rel="noopener">Serkan Doğada</a> و<a href="https://www.youtube.com/@Sergio_Outdoors" target="_blank" rel="noopener">Sergio Outdoors</a> على يوتيوب. أغلب المقاطع بدون تعليق صوتي، فالشرح المكتوب هنا مبني على مشاهدة خطوات كل مقطع مع وصفه، ومكمّل بالممارسات المعروفة في التخييم. أرقام المشاهدات تقريبية وقت إعداد الكتيب (ديسمبر 2026). اللوحات المرسومة مولّدة بالذكاء الاصطناعي (Higgsfield) لتوضيح الفكرة، وقد تختلف تفاصيلها عن المقطع.<br><br>
+    ⚠️ النار والأدوات الحادة لها مخاطرها: جرّب الطرق في مكان آمن، بعيد عن الأعشاب اليابسة، ومعك ماء لإطفاء النار، واطفها تمامًا قبل ما تمشي.
+  </div>
+</footer>
+
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="pv" id="pv"><div class="frame" id="pvf"></div><div class="row"><button class="cl" data-pvclose>✕ إغلاق</button><a id="pvyt" href="#" target="_blank" rel="noopener">افتح في يوتيوب</a></div></div>
+
+<script>
+window.EMBED=true;
+const CATS=[
+ {id:"fire",name:"إشعال النار",ic:"🔥",cls:"c-fire",desc:"مشعلات طبيعية ومصنوعة، وإشعال النار في الرطوبة والمطر"},
+ {id:"stove",name:"المواقد والطبخ",ic:"🍳",cls:"c-stove",desc:"مواقد مرتجلة من العلب والحجارة والحطب، وحيل الطبخ"},
+ {id:"water",name:"الماء",ic:"💧",cls:"c-water",desc:"جمع الماء وتصفيته وصنع حنفية في البر"},
+ {id:"shelter",name:"المأوى والخيمة",ic:"⛺",cls:"c-shelter",desc:"ملاجئ من قطعة مشمّع (تارب) وطيّ الخيمة وبطانية الطوارئ"},
+ {id:"gear",name:"العُدّة والحيل",ic:"🎒",cls:"c-gear",desc:"استخدامات ذكية لأدوات بسيطة تحملها معك"},
+ {id:"safety",name:"للاطلاع فقط",ic:"⚠️",cls:"c-safety",desc:"طرق ظهرت في القناة لكن ما ننصح بتجربتها"}
+];
+const V=(id,t,v)=>({id,t,v});
+const CH={sk:{n:"Serkan Doğada",u:"https://www.youtube.com/@Serkandogada"},sg:{n:"Sergio Outdoors",u:"https://www.youtube.com/@Sergio_Outdoors"}};
+const HAVE=new Set(["-L9SsjqhZ_0", "-TLPqxAyYmg", "1MbR2E2yeLI", "4HL6Rx-6CZE", "4hoqFCtYubw", "5FLTJ9nclxw", "6gMCqTvqfHI", "6lIsji_b-cI", "70HlGPj4n9k", "7geZ5iBWCms", "9eBows4SXQo", "A155TR-n42E", "DA0i5_5Zjgc", "EIAiZTxTUxk", "F5fu_JNW5eg", "FDTdSgo6fT8", "Fpbzn9IAkXQ", "FwYGQgm1hbU", "G0FJdl0hAxM", "GJtMp_kX650", "H5a0TrhnPKY", "HfsSgVoS-yM", "I3bA-t5uAms", "IE68i2et6pw", "L3I9Pd8gf80", "PHRVg1E_jko", "Sf0sGM1_SEs", "U-fWKMvK9Ts", "U6FJjdW9itc", "V18zWtO9tFo", "VZWrNs8MnJY", "XuKGLXgmb2o", "YNFg6uHkIpY", "_QwbyTf4E4s", "_mlFe9RpTI0", "fDi6ZTsbomE", "fYS1DcgT5Gk", "gOXPEwxZ0es", "gtOXO0_gykU", "hDeKZ2X2rf0", "hHA_KElbeRY", "hxHi_qRHe_w", "ioKeRdvK5Rc", "izI4Q1M99gM", "j4S9Tr1E-Pw", "kKPTOLD6ee4", "kblyz2rhcrw", "kjCiGDkRhrs", "lUgj0tQV4oI", "lnhdwKbwo-E", "n1jYxTMwKJI", "oDgjodw81rA", "q3OZDLhSj2c", "qTv-z5GaLPA", "tmQxuyk6_8U", "uVFwjkXKcI4", "v5U9iLZOakw", "whQEAtW-Vkw", "xDpdbOa7jnI", "yqOKT_s-NzM", "zHbG_X2S_jQ"]);
+const TIPS=[
+/* ===== FIRE ===== */
+{c:"fire",t:"مكعبات إشعال من صمغ الصنوبر ونشارة الخشب",s:"أشهر مقطع في القناة: تجمع صمغ الشجر وتذوّبه وتخلطه بنشارة الخشب في قالب ثلج، وتطلع لك مكعبات تشتعل مدة طويلة حتى في الرطوبة.",
+ m:["صمغ (راتنج) شجر الصنوبر","نشارة أو برادة خشب ناعمة","علبة معدنية أو قِدر صغير للتذويب","قالب ثلج سيليكون","مصدر حرارة هادئ"],
+ st:["اجمع الصمغ المتجمد على جذوع الصنوبر بسكين، وخذ من الكتل القديمة الجافة بدون ما تجرح الشجرة.","ذوّب الصمغ على حرارة هادئة في علبة معدنية حتى يصير سائل. انتبه: الصمغ قابل للاشتعال، فلا تخليه يغلي فوق لهب مباشر.","عبّ تجاويف قالب الثلج بنشارة الخشب لين تمتلي تقريبًا.","صبّ الصمغ الذائب فوق النشارة حتى تتشبّع كلها.","خلّها تبرد وتتصلّب، بعدين طلّعها من القالب واحفظها في علبة أو كيس.","وقت الحاجة: حط مكعب تحت الحطب الصغير وولّعه بولاعة أو عود كبريت أو قضيب حديد الإشعال."],
+ tip:"المكعب الواحد يشتعل عدة دقائق، فيعطي حطبك وقت كافي يمسك النار. ويصمد مع الرطوبة لأن الصمغ لا يمتص الماء.",
+ w:"لا تذوّب الصمغ داخل بيت أو خيمة، ودخانه قوي.",
+ v:[V("5FLTJ9nclxw","Amazing Survival Skills You’ll Wish You Knew Sooner",56835370),V("_AW5MTbYB1Y","Incredible Outdoor Tricks and Survival Skills",299078)]},
+{c:"fire",t:"أعواد إشعال من الصمغ في قالب الثلج",s:"نفس فكرة الصمغ لكن تصبّه في قالب مستطيل وتكسره أعواد تحملها في جيبك.",
+ m:["صمغ صنوبر","قالب ثلج طولي (أعواد)","علبة تذويب"],
+ st:["اجمع الصمغ من جذوع الصنوبر.","ذوّبه في علبة معدنية على حرارة هادئة.","صبّه في قالب الثلج الطولي.","بعد ما يتصلّب طلّع الأعواد وخزّنها.","وقت الإشعال اكشط شوي من العود أو ولّعه مباشرة تحت أعواد صغيرة."],
+ tip:"شكل الأعواد أسهل في التخزين داخل علبة عُدّة صغيرة.",
+ v:[V("Sf0sGM1_SEs","Never Ignore These! Amazing Survival Hack!",113875)]},
+{c:"fire",t:"كوز الصنوبر المغطّى بالصمغ",s:"مشعل طبيعي 100٪: كوز صنوبر جاف مغموس بصمغ ذائب.",
+ m:["أكواز صنوبر جافة","صمغ صنوبر","علبة معدنية"],
+ st:["اختر أكواز صنوبر جافة ومفتوحة.","ذوّب الصمغ في علبة معدنية.","اغمس الكوز أو صبّ عليه الصمغ لين يدخل بين حراشيفه.","علّقه أو حطه على حجر لين يجف.","احفظه، ووقت الحاجة ولّعه من طرفه وحطه تحت الحطب."],
+ tip:"الكوز بشكله المفتوح يسمح للهواء يدخل، فيشتعل بسرعة ويطوّل.",
+ v:[V("n1jYxTMwKJI","A Natural Fire Starter That Could Save Your Life",223433)]},
+{c:"fire",t:"مشعلات من إبر الصنوبر والشمع",s:"إبر الصنوبر اليابسة مع شمع ذائب في قالب ثلج تعطيك مشعلات خفيفة ومجانية.",
+ m:["إبر صنوبر يابسة","بقايا شمع","قالب ثلج","علبة تذويب"],
+ st:["اجمع إبر صنوبر بنية يابسة.","املأ بها تجاويف قالب الثلج.","ذوّب الشمع وصبّه فوقها.","خلّها تبرد ثم فكّها من القالب.","استعمل قطعة واحدة لكل نار."],
+ v:[V("qTv-z5GaLPA","Amazing Lifehack Make Your Own Fire Starter",115896)]},
+{c:"fire",t:"مشعلات من الكرتون والشمع",s:"قطع كرتون صغيرة مشبّعة بالشمع: من أرخص المشعلات وأسهلها.",
+ m:["كرتون (مثل كرتون البيض أو علب)","شمع قديم","قالب ثلج أو صينية"],
+ st:["قطّع الكرتون قطع صغيرة.","ذوّب الشمع في علبة معدنية.","رتّب الكرتون في القالب وصبّ الشمع عليه.","بعد ما يتصلّب طلّعها.","ولّع طرف القطعة، الكرتون يشتغل كفتيل والشمع وقود."],
+ v:[V("yqOKT_s-NzM","Simple Materials, Surprisingly Effective!",48874),V("olky7HzjhRA","Use Simple Materials in This Surprisingly Effective Way!",38910)]},
+{c:"fire",t:"مكعبات الشمع والنشارة",s:"بديل للصمغ: نشارة خشب مع شمع ذائب، تطلع مكعبات مرتبة تحطها في عُدّتك.",
+ m:["نشارة خشب","شمع","قالب ثلج"],
+ st:["املأ القالب بالنشارة.","صبّ عليها شمع ذائب.","خلها تبرد وتتصلّب.","ولّع المكعب تحت الحطب الصغير."],
+ v:[V("U-fWKMvK9Ts","Camping Life Hacks You’ll Wish You Knew",1515166)]},
+{c:"fire",t:"مشعل من الشمعة المبشورة",s:"تبشر الشمع بمبشرة وتخلطه مع مادة جافة، فيصير عندك مسحوق يمسك النار بسرعة.",
+ m:["شمعة","مبشرة صغيرة","علبة صغيرة محكمة"],
+ st:["ابشر الشمعة بمبشرة ناعمة.","اخلط البشارة مع مادة جافة سهلة الاشتعال (نشارة أو ألياف).","عبّها في علبة صغيرة.","وقت الحاجة حط حفنة تحت الحطب وولّعها."],
+ v:[V("V18zWtO9tFo","Amazing Fire Starter Life Hack",104363)]},
+{c:"fire",t:"كبسولات الإشعال داخل الشفاطات",s:"شفاطات بلاستيك تُعبّأ بقطن مشبّع بمادة قابلة للاشتعال وتُقفل أطرافها بالحرارة، فتصير مقاومة للماء.",
+ m:["شفاطات بلاستيك ملونة","قطن","مادة مشبِّعة (فازلين أو شمع)","ولاعة لإغلاق الأطراف","مقص"],
+ st:["قصّ الشفاطة لقطع بطول 5–7 سم.","اقفل طرف بالضغط عليه بزردية أو سكين ساخن.","عبّها بقطن مشبّع بالفازلين أو الشمع.","اقفل الطرف الثاني بنفس الطريقة.","وقت الاستخدام قصّ الشفاطة، طلّع القطن وافرده وولّعه."],
+ tip:"الألوان الفاقعة تخليها ما تضيع في العشب. تحمّل الماء لأنها مقفولة.",
+ v:[V("GJtMp_kX650","Amazing Survival Skills You’ll Wish You Knew Sooner!!",277109)]},
+{c:"fire",t:"خيوط الجوت كمشعل",s:"خيط الجوت (الخيش) إذا فكّيته ونفّشته يصير ليف ناعم يمسك الشرارة بسهولة.",
+ m:["خيط جوت","أعواد كبريت","علبة معدنية صغيرة"],
+ st:["قصّ قطعة من خيط الجوت.","فكّ لفاته وافرك أليافه بين أصابعك لين تصير كالعش.","حطّ العش وسط الحطب الصغير.","ولّعه بعود كبريت أو شرارة."],
+ tip:"لفّ كمية من الجوت حول علبة عُدّتك؛ يصير خيط ومشعل في نفس الوقت.",
+ v:[V("IE68i2et6pw","Amazing Lifehacks Survival Skills ⭐",334187)]},
+{c:"fire",t:"كبريت مقاوم للماء",s:"تغمس رؤوس أعواد الكبريت في شمع ذائب فتقاوم الرطوبة والماء.",
+ m:["أعواد كبريت","شمع","علبة صغيرة"],
+ st:["ذوّب الشمع.","اغمس رأس كل عود ونص عوده في الشمع.","طلّعه بسرعة وخله يجف.","احفظ الأعواد في علبة محكمة.","قبل الاستخدام اكشط طبقة الشمع عن الرأس ثم احكّه."],
+ v:[V("6gMCqTvqfHI","Waterproof Matches",87661)]},
+{c:"fire",t:"إشعال الحطب الرطب",s:"السر إنك توصل للخشب الجاف داخل الحطبة: تشقّها، وتعمل منها نشارة وريش خشبي، وتستخدم كمية كافية من الكبريت.",
+ m:["حطب رطب","سكين قوية","أعواد كبريت"],
+ st:["شقّ الحطب الرطب بالسكين؛ الطبقة الداخلية غالبًا جافة.","اعمل من القلب الجاف شرائح رفيعة (ريش) ونشارة.","رتّب حزمة أعواد كبريت بين الشرائح بحيث تشتعل مع بعض.","ولّع وغذِّ النار تدريجيًا بأعواد أكبر.","رتّب باقي الحطب الرطب حول النار ليجف قبل ما تضيفه."],
+ v:[V("whQEAtW-Vkw","The Secret To Starting A Fire With Wet Wood!",96116)]},
+{c:"fire",t:"قضيب الإشعال وريش الخشب",s:"تستخدم ظهر السكين مع قضيب الفيروسيريوم لتطلع شرر قوي على ريش خشب رفيع.",
+ m:["قضيب إشعال (Ferro rod)","سكين بظهر حاد","عود خشب جاف"],
+ st:["اكشط العود بالسكين لتطلع ريش رفيعة ملتفّة بدون ما تقطعها.","حط الريش على الأرض أو قطعة لحاء.","حط القضيب قريب من الريش واسحب ظهر السكين عليه بقوة لتحت.","لما يمسك الشرر، انفخ بلطف وأضف أعواد صغيرة."],
+ tip:"اسحب القضيب للخلف بدل ما تدفع السكين للأمام؛ كذا ما تبعثر الريش.",
+ v:[V("Fpbzn9IAkXQ","Amazing Lifehacks Survival Skills!",151221)]},
+{c:"fire",t:"المثقاب القوسي",s:"طريقة الاحتكاك التقليدية: قوس بحبل يدوّر عصا على لوح خشب لين تطلع جمرة.",
+ m:["عصا مستقيمة جافة (المثقاب)","لوح خشب جاف","قوس من غصن مع حبل","قطعة تثبيت من فوق (حجر أو خشب)","عش من مواد جافة"],
+ st:["اعمل حفرة صغيرة في اللوح وشقّ على شكل V على طرفها.","لفّ حبل القوس لفة حول المثقاب.","ثبّت المثقاب في الحفرة واضغط من فوق بقطعة التثبيت.","حرّك القوس ذهاب وإياب بثبات لين يطلع دخان ومسحوق أسود.","لما تتكوّن جمرة في الشق، انقلها للعش وانفخ لين يشتعل."],
+ tip:"تحتاج صبر وخشب جاف تمامًا؛ تدرّب عليها قبل ما تحتاجها.",
+ v:[V("H5a0TrhnPKY","Amazing Survival Lifehack! A Clever Trick",140790)]},
+{c:"fire",t:"عدسة الكشاف لتركيز الشمس",s:"عاكس أو عدسة الكشاف تقدر تركّز ضوء الشمس على مادة جافة لين تدخّن وتشتعل.",
+ m:["كشاف فيه عدسة أو عاكس","شمس قوية","مادة جافة داكنة (ليف، فحم قماش)"],
+ st:["فك رأس الكشاف وطلّع العدسة أو العاكس.","وجّهها للشمس لين تتجمّع الأشعة في نقطة صغيرة.","حط المادة الجافة في نقطة التركيز وثبّت يدك.","لما تدخّن، انقلها للعش وانفخ بلطف."],
+ v:[V("lUgj0tQV4oI","A Fire-Starting Method for Tough Situations",23719)]},
+{c:"fire",t:"زيوت الشعر منتهية الصلاحية",s:"حسب وصف المقطع: زيوت العناية بالشعر القابلة للاشتعال (غير المستخدمة أو المنتهية) تساعد كمسرّع للنار في الظروف الصعبة.",
+ m:["زيت شعر قابل للاشتعال","قطن أو قماش","حطب"],
+ st:["بلّل قطعة قطن أو قماش بكمية قليلة من الزيت.","حطها تحت الحطب الصغير.","ولّعها وغذِّ النار بأعواد صغيرة."],
+ w:"اقرأ ملصق المنتج؛ بعض البخاخات مضغوطة وخطيرة قرب النار. لا ترش على نار مشتعلة أبدًا.",
+ v:[V("7geZ5iBWCms","Amazing Fire Starting Trick For Difficult Situations",59520)]},
+{c:"fire",t:"حماية النار من المطر",s:"تبني غطاء من الأعواد فوق مكان النار وتحفر حفرة صغيرة، فتقدر تشعل حتى مع المطر.",
+ m:["أعواد وأغصان","مشعل جاهز","مكان مرتفع غير متجمّع فيه الماء"],
+ st:["اختر مكان ما يتجمع فيه ماء المطر.","اعمل هيكل مخروطي من الأعواد فوق مكان النار ليكون سقف.","حط المشعل والمواد الجافة تحت الهيكل.","ولّع من الفتحة، والأعواد الخارجية تجف وتشتعل مع الوقت."],
+ v:[V("uVFwjkXKcI4","Fire Starting Hack In Wet And Rainy Conditions",82212),V("6AsXzf_M8NE","Useful in Tough Times, Especially During Rainy Weather",363136)]},
+{c:"fire",t:"صنع الفحم في علبة مقفلة",s:"تحط أعواد خشب في علبة معدنية مقفلة وتدفنها في النار؛ بدون أكسجين يتحوّل الخشب لفحم نظيف تستخدمه للشواء أو كمشعل.",
+ m:["علبة معدنية بغطاء (علبة حلويات أو بسكويت)","قطع خشب صغيرة جافة","نار"],
+ st:["اعمل ثقب صغير في غطاء العلبة.","عبّها بقطع الخشب واقفلها.","حطها وسط النار.","بيطلع دخان من الثقب؛ لما يوقف الدخان يعني انتهت العملية.","طلّع العلبة وخلها تبرد تمامًا قبل ما تفتحها."],
+ tip:"لا تفتحها وهي حارة؛ دخول الهواء يولّع الفحم. نفس الطريقة تسوي فيها قماش الفحم (Char cloth).",
+ v:[V("tmQxuyk6_8U","Life Hacks & Survival Skills That Could Save Your Life",10660090),V("4F7jfk207zo","Survival Skills You’ll Be Glad You Know",8970009),V("AE158TTiHF4","Make Your Own Charcoal in the Wild",569062),V("CzZub7H3wXE","Making Your Own Charcoal",95842)]},
+
+/* ===== STOVES ===== */
+{c:"stove",t:"موقد صاروخي من الطوب الخفيف",s:"من أشهر مقاطع القناة: ترصّ طوب خرساني خفيف على شكل L، فيسحب الهواء من تحت ويعطي لهب مركّز يكفي لغلي إبريق.",
+ m:["4–5 طوبات خرسانية خفيفة (بلوك أبيض)","منشار أو سكين للتعديل","أعواد صغيرة"],
+ st:["حط طوبتين متوازيتين على الأرض بينهما فراغ (فتحة التغذية).","ركّب طوبة فوقهم من الخلف واترك الفتحة الأمامية مفتوحة.","ابنِ مدخنة عمودية من طوب فوق الجزء الخلفي.","أدخل أعواد صغيرة من الفتحة الأمامية وولّعها.","حط القدر أو الإبريق فوق المدخنة على قطعتين صغيرتين ليمر الهواء."],
+ tip:"يستهلك أعواد قليلة جدًا لأن التصميم يسحب الهواء بقوة.",
+ v:[V("-L9SsjqhZ_0","SIMPLE CAMP STOVE 🔥🏕️",5091681),V("dFjFXGote3o","A More Eco-Friendly And Practical Solution",417825),V("SzYieZ3e7j8","Don’t Go Into The Wild Before Knowing These Tricks",69749)]},
+{c:"stove",t:"موقد الجذع السويدي",s:"جذع خشب تحفر فيه ثقوب أو تشقّه طوليًا، فيصير موقد وشمعة كبيرة تشتعل لساعات.",
+ m:["جذع خشب جاف بطول 30–50 سم","مثقاب أو منشار","مشعل"],
+ st:["ثبّت الجذع واقف على أرض مستوية.","احفر ثقب في المنتصف من فوق لتحت، وثقب جانبي يلتقي معه من الأسفل.","حط مشعل في الثقب وولّعه من الفتحة الجانبية.","الثقب الأوسط يشتغل كمدخنة والنار تأكل الجذع من الداخل.","حط الإبريق فوق الجذع مباشرة."],
+ v:[V("fYS1DcgT5Gk","Clever Outdoor Tricks And Practical Survival Skills",65912)]},
+{c:"stove",t:"أوتاد الخيمة كمسند للقدر",s:"أوتاد الخيمة الحديدية تتحوّل لمنصب أو شواية فوق النار بدل ما تحمل أدوات زيادة.",
+ m:["4–6 أوتاد خيمة معدنية","حجارة صغيرة"],
+ st:["اغرس الأوتاد حول النار أو رتّبها متقاطعة.","ثبّت أطرافها بالحجارة.","حط القدر فوقها بحيث يكون اللهب تحته مباشرة.","بعد الطبخ خلّ الأوتاد تبرد قبل ما ترجعها للشنطة."],
+ tip:"يفضّل أوتاد الحديد، أما الألمنيوم الرقيق ممكن يلتوي مع الحرارة.",
+ v:[V("PHRVg1E_jko","Clever Idea Using Tent Stakes!",100107),V("xSkEqfq7mc8","One Simple Idea, Endless Camping Uses",137117),V("sOzY9gDzkm0","A Clever Campfire Idea For Tough Times",494271)]},
+{c:"stove",t:"موقد العلبة وورق الحمّام",s:"لفة ورق حمّام داخل علبة معدنية مع وقود سائل تشتغل موقد صغير ثابت ما يطفّيه الهوا بسهولة.",
+ m:["علبة معدنية (علبة طعام فارغة)","لفة ورق حمّام بدون الكرتونة","وقود سائل مثل كحول الإيثانول","حجرين لرفع القدر"],
+ st:["شيل الكرتونة من وسط اللفة واضغطها داخل العلبة.","صبّ كمية من الكحول تتشرّبها اللفة بدون ما تفيض.","حط العلبة بين حجرين ثابتين.","ولّع سطح اللفة وحط القدر على الحجرين."],
+ w:"لا تضيف وقود والعلبة مشتعلة أو حارة. اطفها بتغطيتها بغطاء معدني.",
+ v:[V("FwYGQgm1hbU","A Simple Camp Stove for the Toughest Conditions!",33361)]},
+{c:"stove",t:"موقد من علبة معدن قديمة",s:"علبة صفيح كبيرة تقصّها وتفتح فيها فتحة تغذية، فتصير موقد حطب وشواية.",
+ m:["علبة صفيح كبيرة","مقص معادن أو سكين قوية","شبك أو أسياخ"],
+ st:["افتح فتحة مستطيلة أسفل جانب العلبة للتغذية بالحطب.","اعمل ثقوب تهوية صغيرة حول الأسفل.","ضع الحطب الصغير داخلها وولّعه.","حط شبك أو قدر فوق الفتحة العلوية."],
+ w:"حواف الصفيح حادة جدًا؛ البس قفازات.",
+ v:[V("U6FJjdW9itc","Amazing Survival Lifehacks You Should Know!",253244),V("ghdF-ehrhUY","Turn an Old Can into a Stove and Grill!",54951)]},
+{c:"stove",t:"دفاية وموقد من علبة وشموع",s:"علبة معدنية فيها عدة شموع صغيرة تعطي حرارة لطيفة للتدفئة أو تسخين بسيط.",
+ m:["علبة معدنية مسطّحة","شموع صغيرة (تي لايت)","غطاء أو شبك"],
+ st:["رتّب الشموع داخل العلبة.","ولّعها كلها.","استخدمها للتدفئة أو حط فوقها كوب معدني للتسخين."],
+ w:"لا تستخدمها داخل خيمة مقفلة؛ خطر الحريق وأول أكسيد الكربون.",
+ v:[V("FDTdSgo6fT8","Don’t Go Camping Until You Learn These Survival Skills",101877)]},
+{c:"stove",t:"شمعة وموقد من الصمغ الطبيعي",s:"صمغ الصنوبر الذائب مع فتيل داخل علبة يعطيك شمعة طويلة العمر أو موقد صغير حتى في الجو الرطب.",
+ m:["صمغ صنوبر","علبة معدنية صغيرة أو حجر مجوّف","فتيل قطني"],
+ st:["ذوّب الصمغ وصفّه من الشوائب.","ثبّت الفتيل في وسط العلبة.","صبّ الصمغ حوله وخله يتصلّب.","ولّع الفتيل: الرفيع للإضاءة، والسميك للطبخ."],
+ v:[V("j4S9Tr1E-Pw","A Natural Resin Candle and Camp Stove",42044)]},
+{c:"stove",t:"شمع العسل: شمعة أو موقد",s:"حسب وصف المقطع: شمع العسل الطبيعي يصير شمعة إضاءة بفتيل رفيع، أو موقد تخييم بفتيل سميك.",
+ m:["شمع عسل طبيعي","فتيل رفيع وفتيل سميك","علبة معدنية"],
+ st:["ذوّب شمع العسل.","للإضاءة: استخدم فتيل رفيع.","للطبخ: فتيل سميك أو عدة فتايل.","صبّ الشمع في العلبة وخله يتصلّب."],
+ v:[V("hHA_KElbeRY","This Simple Material Has Two Different Uses",59879)]},
+{c:"stove",t:"إعادة استخدام بقايا الشموع",s:"اجمع بقايا الشموع، ذوّبها في علبة مع فتيل، وتطلع لك شمعة جديدة أو موقد للتخييم.",
+ m:["بقايا شموع","علبة معدنية","فتيل أو كرتون ملفوف"],
+ st:["اجمع البقايا وشيل الفتايل القديمة.","ذوّبها في علبة على حرارة هادئة.","ثبّت فتيل جديد في المنتصف.","خلها تبرد ثم استخدمها."],
+ v:[V("wTSZ-r5t96A","What You Can Make From Leftover Candle Pieces!",194109)]},
+{c:"stove",t:"طبخ البيض تحت النار",s:"تدفن البيض في حفرة صغيرة وتغطيه بالتراب، وتشب النار فوقه، فينطبخ بحرارة الأرض.",
+ m:["بيض","حفرة صغيرة","تراب","حطب"],
+ st:["احفر حفرة ضحلة بعمق 5–10 سم.","حط البيض فيها وغطّه بطبقة تراب.","اشعل النار فوق المكان.","بعد ما تنطفي النار أبعد الجمر بعصا واحفر طلّع البيض بقفاز."],
+ tip:"طبقة التراب تحمي البيض من الحرارة المباشرة فما ينفجر.",
+ v:[V("XbX18slxrkw","Amazing Survival Cooking Hack",150471)]},
+{c:"stove",t:"شواية من البطيخ",s:"تجربة ممتعة: قشرة بطيخة مفرّغة تستخدم كوعاء للفحم.",
+ m:["بطيخة كبيرة","سكين","فحم جاهز","شبك"],
+ st:["اقطع غطاء البطيخة وفرّغ لبّها (كل منه!).","حط الفحم المشتعل داخل القشرة.","حط شبك فوقها واشوِ."],
+ tip:"فكرة للمتعة أكثر من كونها شواية عملية؛ القشرة الرطبة تقاوم الحرارة لفترة قصيرة.",
+ v:[V("kKPTOLD6ee4","Can You Make a Grill From a Watermelon?",347999),V("r2AhxoQNNyo","Survival Skills And Life Hacks",81895)]},
+
+/* ===== WATER ===== */
+{c:"water",t:"حنفية من قارورة وشفاطتين",s:"من أكثر المقاطع مشاهدة: قارورة ماء بغطاء مثقوب وشفاطتين تصير حنفية تفتحها وتسكّرها برفع الشفاطة وتنزيلها.",
+ m:["قارورة ماء بلاستيك","شفاطتين","مسمار أو سكين لثقب الغطاء","لاصق أو غراء (اختياري)"],
+ st:["اثقب الغطاء ثقبين بحجم الشفاطة.","أدخل الشفاطة الأولى حتى تنزل لقاع القارورة.","أدخل الشفاطة الثانية قصيرة (تدخل شوي بس) لتدخل الهواء.","احكم الثقوب حتى ما يتسرّب الهواء.","اقلب القارورة أو علّقها: لما ترفع الشفاطة الطويلة يسيل الماء، ولما تنزلها يوقف."],
+ tip:"تشتغل بمبدأ ضغط الهواء والتوازن (السيفون). مفيدة لغسل اليدين بدون هدر.",
+ v:[V("4HL6Rx-6CZE","Genius Water Hack You Can Make Anywhere 🌿💧",14625339)]},
+{c:"water",t:"حنفية معلّقة من جالون الماء",s:"تعلّق جالون الماء على غصن أو حامل بحبل، وتتحكم في الصبّ بسهولة لغسل اليدين والأواني.",
+ m:["جالون ماء كبير","حبل","غصن أو جذع"],
+ st:["اربط الحبل حول عنق الجالون ومقبضه.","علّقه مقلوب أو مائل على غصن.","اعمل عقدة تسمح لك تميله وترجّعه.","ميّله لتصب وارجعه يوقف."],
+ v:[V("oDgjodw81rA","Useful Life Hacks for Difficult Situations",34820),V("8eZEX5VXNbk","Your Own Easy Water Tap In The Wild!",51495)]},
+{c:"water",t:"جمع الماء بكيس على غصن (النتح)",s:"كيس بلاستيك شفاف تربطه حول غصن أخضر في الشمس، فيتجمّع فيه بخار الماء اللي تطلعه أوراق الشجرة.",
+ m:["كيس بلاستيك شفاف نظيف","حبل أو سلك","حصاة صغيرة","أنبوب أو شفاطة (اختياري)"],
+ st:["اختر غصن أخضر كثيف الأوراق ومعرّض للشمس.","حط حصاة صغيرة داخل الكيس ليصير هو أخفض نقطة.","لف الكيس حول الغصن واربط فتحته بإحكام.","اترك الكيس عدة ساعات.","فرّغ الماء من الطرف السفلي أو اسحبه بالشفاطة."],
+ w:"لا تستخدم أشجار سامة. الكمية قليلة فهي حل طوارئ.",
+ v:[V("VZWrNs8MnJY","Survival Skills That Could Save Your Life",407474),V("iD0szNM85j8","Survival Skills And Life Hacks",61858),V("ad5MGqXfzNM","Survival Skills Before Going Into The Wild",272585)]},
+{c:"water",t:"فلتر ماء طبقي",s:"طبقات من العشب والرمل والفحم داخل لحاء أو قماش تشيل الشوائب والعكارة من الماء.",
+ m:["لحاء شجرة على شكل قناة أو قطعة قماش","عشب","رمل","فحم مطحون","وعاء"],
+ st:["جهّز القناة أو علّق القماش على ثلاث عصي (طبقات فوق بعض).","رتّب الطبقات من الأسفل: فحم، ثم رمل، ثم عشب.","اسكب الماء العكر من فوق وخله ينزل ببطء.","اجمع الماء في وعاء.","اغلِه دقيقة على الأقل قبل الشرب."],
+ w:"الفلتر يشيل العكارة لكنه ما يقتل الجراثيم؛ الغلي ضروري.",
+ v:[V("kjCiGDkRhrs","This Simple Method Can Make Dirty Water Safer",94774),V("PpRaLvYuCaY","Watched By Millions, Loved Worldwide!",51746)]},
+{c:"water",t:"البحث عن الماء في مجاري الأودية الجافة",s:"من وصف المقطع: امشِ مع مجرى الوادي الجاف واحفر في المنعطفات الخارجية أو الأماكن اللي تبان رطبة.",
+ m:["أداة حفر أو عصا","وعاء","قطعة قماش للتصفية"],
+ st:["تتبّع مجرى الوادي أو النهر الجاف.","ابحث عن المنعطفات الخارجية والأماكن الرطبة أو اللي فيها نبات أخضر.","احفر حفرة بعمق 30–50 سم.","انتظر شوي؛ الماء ممكن يتجمّع ببطء.","صفِّ الماء واغلِه قبل الشرب."],
+ v:[V("L3I9Pd8gf80","The Secret Trick to Finding Water in the Wild!",50362)]},
+
+/* ===== SHELTER ===== */
+{c:"shelter",t:"تحويل قطعة مشمّع (تارب) لمأوى نجاة",s:"المقطع اللي أرسلته: مشمّع مربع واحد مع أوتاد يتحوّل لمأوى مقفل من الجوانب يحميك من الهوا والمطر.",
+ m:["مشمّع مربع (3×3 م تقريبًا)","6–8 أوتاد","عصا أو عمود للوسط (اختياري)"],
+ st:["افرد المشمّع على الأرض مكان النوم.","ثبّت الزوايا الخلفية بالأوتاد.","اثنِ الأطراف لتشكّل جوانب المأوى.","ارفع نقطة الوسط الأمامية بعصا أو اربطها بغصن.","ثبّت باقي الأطراف بالأوتاد وشدّها لتصير الأسطح مشدودة."],
+ tip:"وجّه ظهر المأوى ناحية الريح، والفتحة بعكسها.",
+ v:[V("gtOXO0_gykU","Turn A Simple Tarp Into A Survival Shelter 🏕️",6000204)]},
+{c:"shelter",t:"مأوى المشمّع الواحد للظروف الصعبة",s:"تصميم ثاني بمشمّع واحد. صاحب القناة نبّه في الوصف: الوتد رقم 3 ما يُدق في الأرض، يُترك ذاك الجزء حر.",
+ m:["مشمّع واحد","أوتاد","حبل"],
+ st:["افرد المشمّع وحدد الأطراف حسب المقطع.","ثبّت الأوتاد بالترتيب.","انتبه للملاحظة: اترك موضع الوتد الثالث حر بدون تثبيت.","اشدّ الحبل ليصير السقف مائل ويصرّف المطر."],
+ v:[V("ioKeRdvK5Rc","Survive Hard Times With Just One Tarp Shelter!",13185757),V("Fh8Nlgss9sM","Survive Hard Times With Just One Tarp Shelter!",91455)]},
+{c:"shelter",t:"4 أفكار لملاجئ بالمشمّع",s:"أربع طرق مختلفة لطيّ نفس المشمّع حسب الطقس وعدد الأشخاص، مع مخطط مرسوم لكل طريقة.",
+ m:["مشمّع","أوتاد","حبل"],
+ st:["شوف المخطط في بداية المقطع قبل ما تبدأ.","ثبّت الأطراف الأساسية أولًا.","ارفع النقطة العلوية بالحبل أو العصا.","اختر التصميم المقفل للبرد والمطر، والمفتوح للظل والجو المعتدل."],
+ v:[V("gOXPEwxZ0es","4 Amazing Survival Shelter Ideas Using Just a Tarp",100856),V("oHIqdjnvUno","Tarp Survival Shelter Build | Diagrams & Visual Guide",55903)]},
+{c:"shelter",t:"طيّ الخيمة الأوتوماتيكية",s:"الخيام اللي تنفتح لحالها (Pop-up) لها طريقة طيّ محددة؛ تتعلمها قبل الطلعة توفّر عليك معاناة.",
+ m:["خيمة Pop-up","شنطتها"],
+ st:["شيل الأوتاد وفرّغ الخيمة من الهواء.","امسك الخيمة من الطرفين وضمّ الإطار للداخل.","لف الإطار على شكل رقم 8 حتى يصير دوائر فوق بعض.","ثبّته بالأشرطة وأدخله الشنطة."],
+ v:[V("70HlGPj4n9k","Learn This Folding Method Before Camping!",72472),V("y_LXRhVuIVI","Kamp Ve Doğada Yanlış Bilinen Basit Yöntem",61164)]},
+{c:"shelter",t:"بطانية الطوارئ كعباءة",s:"البطانية الحرارية (الذهبية/الفضية) تتحوّل لعباءة بغطاء رأس تحفظ حرارة الجسم.",
+ m:["بطانية طوارئ حرارية","حبل أو مشبك"],
+ st:["افتح البطانية بالكامل.","لفّها على كتوفك والجانب العاكس للداخل.","اعمل من الطرف العلوي غطاء للرأس.","ثبّت الأطراف عند الصدر بحبل أو عقدة."],
+ v:[V("q3OZDLhSj2c","Life-Saving Camping Hack For Difficult Times!",108404)]},
+{c:"shelter",t:"بطانية الطوارئ لتدفئة الساقين",s:"تلف بطانية الطوارئ حول الساقين تحت أو فوق البنطلون لحفظ الحرارة.",
+ m:["بطانية طوارئ","شريط لاصق أو حبل"],
+ st:["قصّ البطانية لشرائط عريضة.","لفّها حول كل ساق.","ثبّتها بالشريط أو الحبل.","البس البنطلون فوقها إذا أمكن."],
+ v:[V("kblyz2rhcrw","Don't Go Camping Until You Learn These Survival Skills!",1472223)]},
+{c:"shelter",t:"التيشيرت كغطاء للرأس والوجه",s:"تيشيرت واحد يتحوّل لغطاء رأس ورقبة يحميك من الشمس والعرق والحشرات.",
+ m:["تيشيرت قطني"],
+ st:["البس فتحة الرقبة على جبهتك.","اسحب جسم التيشيرت للخلف على رأسك.","لف الأكمام حول الرأس واربطها من الخلف.","عدّل الفتحة لتغطي الوجه وتترك العيون."],
+ v:[V("_QwbyTf4E4s","Stay Cooler, Sweat Less, and Keep Bugs Away",34542)]},
+
+/* ===== GEAR ===== */
+{c:"gear",t:"عقدة تخزين الحبل على الشنطة",s:"طريقة لف الباراكورد بعقد متسلسلة على حزام الشنطة، فيكون الحبل جاهز ومرتب وتفكّه بسحبة.",
+ m:["حبل باراكورد","حزام شنطة أو حلقة"],
+ st:["اعمل عقدة بداية حول الحزام.","كوّن حلقة وأدخل الحبل فيها لتشكيل سلسلة.","كرّر العقد على طول الحزام.","ثبّت الطرف الأخير؛ عند الحاجة اسحبه فتنفك السلسلة كلها."],
+ v:[V("xDpdbOa7jnI","A Practical Rope Knot Method for Camping",62929)]},
+{c:"gear",t:"فانوس من قارورة ماء وكشاف",s:"تحط الكشاف تحت قارورة ماء ممتلئة (أو تربط الكشاف عليها) فيتوزّع الضوء ويصير فانوس يضيء المكان.",
+ m:["قارورة ماء ممتلئة","كشاف أو كشاف رأس"],
+ st:["املأ القارورة ماء.","شغّل الكشاف ووجّه ضوءه لداخل القارورة (من تحت أو بربط كشاف الرأس حولها).","الماء يبعثر الضوء ويضيء المكان كفانوس."],
+ v:[V("v5U9iLZOakw","An Incredibly Simple & Effective Camping Method",78195)]},
+{c:"gear",t:"كيس النفايات على جذع الشجرة",s:"تعلّق كيس النفايات على جذع شجرة بطريقة ثابتة، فيبقى المخيّم نظيف وما تبعثره الحيوانات.",
+ m:["كيس نفايات","جذع شجرة أو غصن","حبل (اختياري)"],
+ st:["اعمل فتحتين صغيرتين قرب حافة الكيس.","لف الكيس حول الجذع واربط الفتحتين ببعض أو بحبل.","تأكد إن فتحة الكيس مفتوحة لفوق.","قبل ما تمشي اربطه وخذه معك."],
+ tip:"اترك المكان أنظف من ما لقيته.",
+ v:[V("fDi6ZTsbomE","Amazing Lifehacks Survival Skills That Actually Work",49267),V("eFuf4AqAXvk","Amazing Lifehacks Survival Skills",67372)]},
+{c:"gear",t:"حامل قدر من الأوتاد والحبل",s:"تستخدم أوتاد الخيمة مع الحبل لتسوي حامل يتعلق فيه القدر فوق النار.",
+ m:["أوتاد خيمة","حبل","قدر بمقبض"],
+ st:["اغرس وتدين أو ثلاثة حول النار.","اربط الحبل بينها ليصير جسر فوق النار.","علّق القدر من المقبض في المنتصف.","عدّل الارتفاع حسب قوة النار."],
+ v:[V("XuKGLXgmb2o","Camping Setup You Can Make in the Wild",112072)]},
+
+/* ===== Sergio Outdoors ===== */
+{ch:"sg",c:"shelter",t:"سرير مرتفع من المشمّع والأعواد",s:"المقطع اللي أرسلته: مشمّع يُطوى حول عمودين طويلين مثل النقّالة، ويُرفع على حاملين ثلاثيين، فتنام مرتفع عن الأرض الرطبة والحشرات.",
+ m:["مشمّع قوي","6 أعواد طويلة للحاملين","عمودين طويلين بطول جسمك وزيادة","حبل"],
+ st:["اربط كل 3 أعواد من رأسها لتصير حامل ثلاثي، وسوِّ حاملين.","ثبّت الحاملين على مسافة أطول من جسمك بشوي.","افرد المشمّع، حط عمود على ثلثه واطوِ عليه، وحط العمود الثاني واطوِ الباقي فوقه (طيّ النقّالة).","ارفع العمودين وحطّ أطرافهم على تقاطع الحاملين.","اجلس بالراحة أول مرة لتتأكد إن الطيّ مشدود؛ وزنك هو اللي يثبّت القماش."],
+ tip:"كل ما زاد وزنك على القماش زاد تثبيت الطيّة، فما يحتاج خياطة ولا ربط.",
+ v:[V("YNFg6uHkIpY","Genius Camping Idea for Extreme Conditions",8316884)]},
+{ch:"sg",c:"shelter",t:"كوخ من الأعواد وأوراق الشجر",s:"مأوى نجاة مثلث: عمود فقري مائل وأعواد على الجانبين، وفوقها طبقة سميكة من الأوراق اليابسة للعزل.",
+ m:["عمود طويل قوي","عصيّ كثيرة متوسطة","أوراق يابسة بكميات كبيرة"],
+ st:["سند العمود الطويل على جذع أو على عصاتين متقاطعتين بارتفاع الصدر.","صفّ العصي مائلة على الجانبين لتشكّل هيكل مثلث.","كوّم الأوراق فوق الهيكل بسماكة كبيرة (كل ما زادت زاد الدفا).","افرش طبقة أوراق داخل الكوخ لتعزلك عن الأرض.","سدّ المدخل بكومة أوراق بعد ما تدخل."],
+ v:[V("zHbG_X2S_jQ","Survival Shelter Made from Sticks and Leaves!",578549)]},
+{ch:"sg",c:"shelter",t:"المشمّع يصير معطف مطر",s:"مشمّع واحد تلبسه مثل البونشو وتربطه عند الرقبة والوسط بحبل، فيحميك من المطر بدون معطف.",
+ m:["مشمّع متوسط","حبل"],
+ st:["لف المشمّع على ظهرك وكتوفك.","اجمع طرفه العلوي حول الرقبة واربطه بحبل.","اعمل غطاء للرأس من الجزء الزائد.","اربط الوسط بحبل ثاني ليثبت مع المشي."],
+ v:[V("_mlFe9RpTI0","This Tarp Turns Into a Rain Poncho!",1542288)]},
+{ch:"sg",c:"shelter",t:"كيس النفايات معطف مطر سريع",s:"أسرع طريقة تنشف فيها تحت مطر قوي: كيس نفايات كبير تفتح فيه فتحة للوجه وتلبسه.",
+ m:["كيس نفايات كبير وقوي"],
+ st:["افتح الكيس وحط قاعه فوق رأسك.","اعمل فتحة صغيرة للوجه فقط.","البسه بحيث يغطي الرأس والكتوف والظهر.","اربط حول الوسط إذا فيه هوا."],
+ v:[V("A155TR-n42E","The Fastest Way to Stay Dry in Heavy Rain.",7441405)]},
+{ch:"sg",c:"shelter",t:"كيس الطوارئ (بيفي) تحت المطر",s:"كيس النجاة الحراري تلبسه كعباءة وتحتها بطانية طوارئ، فتحفظ حرارتك وتنشف من المطر.",
+ m:["كيس طوارئ (Bivvy)","بطانية طوارئ"],
+ st:["افتح كيس الطوارئ.","لف بطانية الطوارئ على جسمك أولًا.","البس الكيس فوقها كعباءة ورأسك داخله.","اجمع الفتحة حول وجهك واقعد أو امشِ."],
+ v:[V("EIAiZTxTUxk","This Genius Emergency Bivvy Trick Could Save You in the Rain.",10597610)]},
+{ch:"sg",c:"shelter",t:"البونشو يصير كيس نوم أو شنطة",s:"تطوي البونشو المطري وتربط أطرافه فيصير كيس تحمل فيه أغراضك أو تدخل فيه وقت البرد.",
+ m:["بونشو مطري بأزرار أو كبسات","حبل"],
+ st:["افرد البونشو على الأرض.","اقفل الأزرار أو الكبسات على الجوانب ليصير كيس.","اطوِ الطرف السفلي واربطه.","اربط الفتحة العلوية بحبل يصير لها حمّالة."],
+ v:[V("1MbR2E2yeLI","How to Make a SURVIVAL BAG from a Poncho",1026283),V("dCXGQW78sRc","How to Fold a Poncho Tent Fast — By Yourself.",484065)]},
+{ch:"sg",c:"fire",t:"قطع الجذع بالسكين وعمل نار سويدية",s:"من أشهر مقاطعه: تقسّم الجذع بالسكين لأرباع، تحفر فراغ في الوسط وترجعه، وتطلع لك شعلة وموقد يتحمل قدر.",
+ m:["جذع خشب بطول 30–40 سم","سكين قوية","عصا للطرق","مشعل"],
+ st:["ثبّت الجذع واقف واضرب السكين بالعصا لتشقّه نصين ثم أرباع.","اكشط من الزوايا الداخلية لتعمل فراغ في الوسط.","رجّع الأرباع مع بعض (اربطها إذا لزم).","حط نشارة ومشعل في الفراغ وولّعه من فوق.","لما تثبت النار حط القدر فوق الجذع."],
+ v:[V("HfsSgVoS-yM","How to Split a Log With a Knife & Build a Swedish Fire",5733470),V("kKrG28zZDZU","Amazing Life Hack: Swedish Torch with 4 Sticks.",2974498)]},
+{ch:"sg",c:"fire",t:"قماش الفحم من الجينز القديم",s:"قطع جينز قطني في علبة مقفلة على النار تتحول لقماش فحم يمسك أي شرارة.",
+ m:["جينز قطني قديم","علبة معدنية بغطاء (مثل علبة النعناع)","مسمار لثقب الغطاء","عش من ليف"],
+ st:["قصّ الجينز مربعات صغيرة.","حطها في العلبة واثقب الغطاء ثقب صغير.","حط العلبة على النار لين يوقف الدخان من الثقب.","طلّعها وخلها تبرد قبل ما تفتحها.","وقت الحاجة: شرارة وحدة على القماش تعطيك جمرة تحطها في العش وتنفخ."],
+ v:[V("DA0i5_5Zjgc","Genius Hack That Turns Old Jeans Into Instant Tinder!",8151080)]},
+{ch:"sg",c:"fire",t:"حبل الشمع: مشعل يتحمّل العاصفة",s:"حبل قطني تغمسه في شمع ذائب وتقطّعه قطع، كل قطعة تشتعل مدة طويلة حتى مع الهوا والرطوبة.",
+ m:["حبل قطني أو جوت","شمع","علبة تذويب"],
+ st:["ذوّب الشمع في علبة.","اغمس الحبل كله وطلّعه وخله يجف.","قطّعه قطع بطول 5 سم.","وقت الاستخدام نفّش طرف القطعة بالسكين وولّعه."],
+ v:[V("hDeKZ2X2rf0","Storm-Proof Firestarter: Rope and Wax Lifehack.",2408702)]},
+{ch:"sg",c:"fire",t:"زغب نبات البوط مع الفازلين",s:"زغب نبات البوط (Cattail) الأبيض مخلوط بالفازلين في علبة صغيرة: مشعل طبيعي يمسك الشرارة.",
+ m:["رؤوس نبات البوط الناضجة","فازلين","علبة صغيرة","قضيب إشعال"],
+ st:["افرك رأس النبتة ليطلع الزغب الأبيض.","اخلطه بكمية قليلة من الفازلين.","عبّه في علبة صغيرة.","وقت الحاجة افرد شوي منه وارمِ عليه شرارة."],
+ v:[V("G0FJdl0hAxM","DIY Fire Starter with Vaseline and Wild Plant (Cattail).",1127476)]},
+{ch:"sg",c:"fire",t:"لحاء البتولا الرطب مع المغنيسيوم",s:"حتى لو لحاء البتولا مبلول، تقشّره رفيع وتضيف عليه برادة مغنيسيوم، والشرارة تشعله.",
+ m:["لحاء شجر البتولا","قالب مغنيسيوم","سكين","قضيب إشعال"],
+ st:["قشّر اللحاء الخارجي الرفيع وكوّنه كومة صغيرة.","اكشط برادة مغنيسيوم فوقه بظهر السكين.","ارمِ شرارة على البرادة.","المغنيسيوم يشتعل بحرارة عالية ويولّع اللحاء رغم الرطوبة."],
+ tip:"لحاء البتولا فيه زيوت طبيعية تخليه يشتعل حتى وهو رطب.",
+ v:[V("6lIsji_b-cI","Fire Starting with Wet Birch Bark and Magnesium.",7369762)]},
+{ch:"sg",c:"fire",t:"النار فوق الثلج",s:"لا تشعل على الثلج مباشرة: اعمل قاعدة من الأعواد ونشارة خشب جافة من قلب الحطب.",
+ m:["أعواد جافة للقاعدة","سكين","حطب"],
+ st:["رتّب أعواد متلاصقة فوق الثلج كمنصة.","اكشط نشارة وريش رفيعة من قلب حطبة جافة.","كوّم النشارة على المنصة وولّعها.","أضف أعواد رفيعة ثم أكبر تدريجيًا."],
+ v:[V("I3bA-t5uAms","Genius Way to Start a Fire Even in Freezing Weather",871520)]},
+{ch:"sg",c:"fire",t:"حطب جاف في غابة مبلولة",s:"بعد المطر ابحث عن الأغصان الميتة اللي ما زالت معلّقة على الشجر بدل اللي على الأرض؛ هذي غالبًا جافة.",
+ m:["سكين أو منشار صغير"],
+ st:["ابحث عن أغصان ميتة يابسة ما زالت على الشجرة.","اختبرها: إذا انكسرت بصوت طقّة فهي جافة.","اكشط قشرتها الخارجية المبلولة.","استخدم القلب الجاف للإشعال."],
+ v:[V("4hoqFCtYubw","Find Dry Firewood Fast in a Wet Forest.",5965735)]},
+{ch:"sg",c:"stove",t:"حامل الكوب فوق النار بعصا مشقوقة",s:"من أكثر مقاطعه مشاهدة (23 مليون): عصا تشقّ طرفها وتدخل فيها مقبض الكوب، وتغرسها مائلة فوق النار.",
+ m:["عصا خضراء قوية","سكين","كوب معدني بمقبض"],
+ st:["اشق طرف العصا شق طولي.","أدخل مقبض الكوب داخل الشق.","اغرس الطرف الثاني في الأرض مائل ليصير الكوب فوق النار.","ثبّت العصا بحجر إذا الأرض لينة."],
+ v:[V("9eBows4SXQo","How to Secure a Mug Over a Fire in Extreme Conditions.",23148084)]},
+{ch:"sg",c:"stove",t:"حامل قدر من ثلاث عصي وعملة معدنية",s:"عملة معدنية تدخلها في شقوق ثلاث عصي فتربطها مع بعض، ويصير عندك حامل ثلاثي للقدر.",
+ m:["3 عصي متساوية","عملة معدنية","سكين"],
+ st:["اشق طرف كل عصا شق صغير.","أدخل العملة في الشقوق لتجمع العصي الثلاث.","افتح الأرجل لتقف كحامل ثلاثي.","علّق القدر أو حطه حسب التصميم فوق النار."],
+ v:[V("lnhdwKbwo-E","Genius Campfire Idea: Make a Pot Holder from a Coin.",4910161)]},
+{ch:"sg",c:"stove",t:"حامل نار من المسامير",s:"مسامير طويلة تربطها بسلك أو تغرسها بين الحجارة فتصير شبك يحمل القدر فوق النار.",
+ m:["مسامير طويلة","سلك","حجارة"],
+ st:["رتّب المسامير متوازية.","اربطها بالسلك لتصير شبك.","ارفع الشبك على حجرين فوق النار.","حط القدر أو الإبريق فوقه."],
+ v:[V("hxHi_qRHe_w","I Made a Campfire Stand from Nails… and It Actually Works.",1703062)]},
+{ch:"sg",c:"stove",t:"غلي الماء في كوب ورقي",s:"الكوب الورقي ما يحترق ما دام فيه ماء، لأن الماء يسحب الحرارة ويبقى عند 100°م.",
+ m:["كوب ورقي","ماء","عصي صغيرة","نار هادئة"],
+ st:["اثقب الكوب بعصي من الجوانب لتصير حامل.","املأه ماء للآخر.","علّقه أو حطه فوق لهب هادئ.","انتظر لين يغلي، ولا تخلي اللهب يطلع فوق مستوى الماء."],
+ v:[V("F5fu_JNW5eg","How to Boil Water in a Paper Cup",899513)]},
+{ch:"sg",c:"stove",t:"موقد توربو من علبتين",s:"علبتين تقصّهم وتركّبهم على شكل T: واحدة مدخل هوا وحطب، والثانية مدخنة؛ فيشتعل بقوة بحطب قليل.",
+ m:["علبتين صفيح","مقص معادن أو سكين","قفازات"],
+ st:["افتح فتحة دائرية في جانب العلبة الأولى بقطر العلبة الثانية.","أدخل العلبة الثانية فيها أفقيًا لتصير فتحة التغذية.","حط أعواد في الفتحة الأفقية وولّعها.","حط القدر فوق العلبة العمودية مع فراغ للهواء."],
+ w:"الحواف حادة؛ البس قفازات.",
+ v:[V("izI4Q1M99gM","Turbo Stove from Two Cans",1637483)]},
+{ch:"sg",c:"stove",t:"فتح العلبة بالسكين وتحويلها لموقد",s:"بدون فتّاحة: تقص الغطاء بالسكين، وبعد الأكل تشق جوانب العلبة وتثنيها فتصير موقد صغير.",
+ m:["علبة طعام معدنية","سكين قوية"],
+ st:["ثبّت العلبة على سطح صلب واثقب الغطاء بطرف السكين.","قص على طول الحافة بحركات قصيرة وارفع الغطاء.","بعد الأكل اشق جوانب العلبة شقوق طولية.","اثنِ الشرائح للخارج لتصير حامل للقدر، وولّع داخلها أعواد صغيرة."],
+ w:"حرّك السكين بعيد عن يدك والحواف حادة.",
+ v:[V("-TLPqxAyYmg","Genius Can Opener Hack That Actually Works!",2375571)]},
+{ch:"sg",c:"stove",t:"ملقط نار من عصا خضراء",s:"عصا خضراء تنحف وسطها وتثنيها، فيصير عندك ملقط تقلب فيه الجمر والأكل.",
+ m:["عصا خضراء مرنة","سكين"],
+ st:["اختر عصا خضراء طرية بطول ذراعك.","انحت وسطها لين يصير رفيع ومرن.","اثنِ العصا من الوسط ليلتقي الطرفين.","اربط عند الثنية إذا تبيه يرجع مفتوح."],
+ v:[V("jO_dn598GEI","Campfire TONGS in 5 MINUTE.",1995746)]},
+{ch:"sg",c:"stove",t:"عيدان أكل من الخشب",s:"عودين رفيعين من غصن نظيف تكشطهم بالسكين وتستخدمهم للأكل أو التقليب.",
+ m:["غصن مستقيم غير سام","سكين"],
+ st:["قصّ غصن مستقيم وقسّمه نصين.","اكشط القشرة وحدد الأطراف.","نعّمها لين ما يبقى فيها شظايا.","اغسلها قبل الاستخدام."],
+ v:[V("TF2NfvDWAlM","Improvised Chopsticks in the Wild.",2043569)]},
+{ch:"sg",c:"stove",t:"إخراج الإناء الزجاجي الحار من النار",s:"لا تمسكه بيدك: استخدم عصا مشقوقة أو حبل حول العنق لترفعه بأمان.",
+ m:["عصا طويلة","سكين","قفاز"],
+ st:["اشق طرف العصا.","أدخل عنق القارورة أو الجرة في الشق.","ارفعها بهدوء وحطها على سطح غير بارد جدًا.","لا تحطها على ثلج أو ماء بارد لأنها تنكسر."],
+ v:[V("XCWBGwWq4Ec","Best Way to Remove a Hot Glass Bottle from a Campfire.",10642775),V("hd6PObsGoA8","How to Safely Pull a HOT Bottle Out of a Fire.",697820)]},
+{ch:"sg",c:"water",t:"تصفية ماء الجدول وغليه",s:"من أكثر مقاطع القناة مشاهدة (31 مليون): تصفي ماء الجدول من خلال قماش أو تيشيرت إلى القدر، ثم تغليه.",
+ m:["قماش نظيف أو تيشيرت","قدر معدني","نار"],
+ st:["املأ وعاء من الجدول.","حط القماش على فوهة القدر وثبّته.","اسكب الماء ببطء من خلال القماش.","اغلِ الماء دقيقة على الأقل قبل الشرب."],
+ w:"القماش يشيل التراب والأوراق بس؛ الغلي هو اللي يقتل الجراثيم.",
+ v:[V("JB0NOnQt0rk","How to Strain and Boil Stream Water in the Wild.",31364099)]},
+{ch:"sg",c:"water",t:"شرب نُسغ شجرة البتولا",s:"في الربيع تقدر تجمع ماء البتولا الحلو بثقب صغير في الجذع وأنبوب ينزل منه للقارورة.",
+ m:["شجرة بتولا (أوائل الربيع)","سكين أو مثقاب صغير","أنبوب أو شفاطة","قارورة"],
+ st:["اختر شجرة بتولا كبيرة.","اعمل ثقب صغير مائل لفوق في الجذع.","أدخل الأنبوب ووجه طرفه للقارورة.","بعد الجمع سد الثقب بعود أو صمغ لحماية الشجرة."],
+ tip:"هذي الطريقة للبيئات اللي فيها بتولا؛ مو موجودة عندنا في الجزيرة.",
+ v:[V("02YVbPgn0Os","Birch Sap: The First Natural Drink of Spring.",1966050)]},
+{ch:"sg",c:"water",t:"قفل كيس الماء بعنق قارورة",s:"تقص عنق قارورة بغطائه، وتدخل فيه فم الكيس وتسكّر الغطاء، فيصير الكيس قربة ما تسرّب.",
+ m:["قارورة بلاستيك","كيس نايلون قوي","سكين"],
+ st:["قص عنق القارورة مع جزء صغير من كتفها.","أدخل فم الكيس من داخل العنق واقلبه للخارج.","املأ الكيس ماء.","سكّر الغطاء على العنق فيقفل الكيس بإحكام."],
+ v:[V("4yWjIdwFEVM","Genius Water Hack: Seal & Carry Long Distances!",916683)]},
+{ch:"sg",c:"water",t:"مغسلة من قارورة وأداة صغيرة",s:"أداة صغيرة تركّب على غطاء القارورة وتحولها لحنفية مغسلة تتحكم في الصبّ.",
+ m:["قارورة ماء كبيرة","غطاء/صنبور للقارورة"],
+ st:["ركّب الصنبور مكان الغطاء.","علّق القارورة مقلوبة أو حطها على مرتفع.","افتح لتصب وسكّر لتوقف."],
+ v:[V("1zIcortyQ1c","This Tiny Gadget Turns a Bottle Into a Camping Sink.",1207842)]},
+{ch:"sg",c:"water",t:"قشّة التصفية الشخصية",s:"فلاتر القشّة التجارية تشرب فيها من المصدر مباشرة أو تركّبها على قارورة.",
+ m:["فلتر قشّة (تجاري)","قارورة"],
+ st:["اقرأ تعليمات الفلتر.","اشرب منها مباشرة أو ركّبها على قارورة معبّأة.","نظّفها بنفخ ماء نظيف عكسيًا بعد الاستخدام."],
+ tip:"المقطع فيه إعلان لشركة فلاتر؛ اختر أي فلتر موثوق معتمد.",
+ v:[V("0rg5F8Nw_Sg","Fastest Way to Clean Dirty Water Anywhere.",596047)]},
+{ch:"sg",c:"gear",t:"حبل يحمل جالون الماء بسهولة",s:"عقدة بسيطة حول عنق الجالون تعطيك مقبض حبل تحمله فيه مسافات طويلة.",
+ m:["جالون ماء","حبل"],
+ st:["اعمل حلقة بالحبل حول عنق الجالون.","اشبك الحبل تحت قاعدته.","اربط الطرفين فوق لتعمل مقبض.","ارفعه وتأكد إنه متوازن."],
+ v:[V("8yCGPfKvilw","Secret Survival Knot That Makes Carrying Heavy Loads Easy!",2281108)]},
+{ch:"sg",c:"gear",t:"شبكة حبل لحمل الأشياء الكبيرة",s:"تسوي بالحبل شبكة حول بطيخة أو أي غرض كبير وتشيله بسهولة.",
+ m:["حبل طويل"],
+ st:["اعمل حلقات متصلة على الأرض بالحبل.","حط الغرض في وسطها.","ارفع الحلقات حوله وشدها.","اجمع الأطراف فوق كمقبض."],
+ v:[V("1nzWT8IusU8","Brilliant Way to Carry Oversized Items with Just a Rope!",11856400)]},
+{ch:"sg",c:"gear",t:"عقدة تثبيت الشنطة على صدرك",s:"حبل تربطه بين حمّالات الشنطة عند الصدر ليثبتها ويخفف الحمل على الكتوف.",
+ m:["حبل باراكورد"],
+ st:["اربط طرف الحبل بالحمّالة اليمنى.","مرّره للحمّالة اليسرى.","اعمل عقدة تقدر تشدها وتفكها بسهولة.","عدّل الشد لين تثبت الشنطة."],
+ v:[V("AoSywYPQS8U","The SECRET KNOT That Keeps Your Backpack in Place",167312)]},
+{ch:"sg",c:"gear",t:"سحب الشنطة من منحدر",s:"إذا طاحت شنطتك في منحدر، ارمِ حبل في طرفه حلقة أو ثقل لتعلق في الشنطة وتسحبها.",
+ m:["حبل طويل","عصا أو ثقل صغير"],
+ st:["اربط عصا قصيرة أو ثقل في طرف الحبل.","ارمِه فوق الشنطة أو بين حمّالاتها.","حرّكه لين يعلق.","اسحب بهدوء وثبات."],
+ v:[V("Yrun3ZrH688","A Clever Way to Retrieve a Backpack from a Steep Slope",287220)]},
+{ch:"sg",c:"gear",t:"كرسي تخييم من الأعواد والحبل",s:"أعواد مربوطة بحبل بطريقة الربط المتقاطع، فيطلع كرسي ثابت تقعد عليه عند النار.",
+ m:["أعواد قوية مستقيمة","حبل","سكين"],
+ st:["اقطع أعواد للأرجل والمقعد والظهر.","اربط الإطار بالربط المتقاطع عند كل زاوية.","صف أعواد المقعد واربطها بالإطار.","جرّب الثبات قبل ما تقعد بكامل وزنك."],
+ v:[V("LoqfOau4a2c","How to Build a DIY Camp Chair from Sticks and Rope.",242592)]},
+{ch:"sg",c:"gear",t:"ملاقط غسيل من الخشب",s:"عودين صغار تنحتهم وتلف عليهم سلك أو حبل، فيصير ملقط تنشر فيه ملابسك.",
+ m:["عيدان خشب صغيرة","سكين","سلك رفيع أو مطاط"],
+ st:["قص عودين متساويين.","انحت جهة واحدة من كل عود لتصير مسطحة.","ضمهم ولف السلك حول ثلثهم.","افتح الطرف الثاني واقبض به القماش."],
+ v:[V("diwrkkaySh4","Brilliant Camping Hack: DIY Clothespins from Simple Materials!",6497933)]},
+{ch:"sg",c:"gear",t:"فانوس من الكشاف وقارورة",s:"قارورة ماء ومعها رقاقة ألمنيوم وسلك: تعلّق الكشاف فوقها فيصير فانوس يضيء المخيّم.",
+ m:["قارورة ماء ممتلئة","كشاف","شريط لاصق","ورق ألمنيوم","سلك للتعليق"],
+ st:["املأ القارورة ماء.","ثبّت الكشاف على الغطاء موجه لداخلها.","لف ورق الألمنيوم على جزء من القارورة كعاكس إذا تبيه موجّه.","علّقها بالسلك في غصن."],
+ v:[V("UErYPTrN3mw","How to Turn a FLASHLIGHT into a POWERFUL CAMPING LANTERN!",832370)]},
+{ch:"sg",c:"gear",t:"شمعة الماء والزيت (5 ساعات)",s:"جرّة فيها ماء وفوقه طبقة زيت وفتيل عائم: تعطيك ضوء ثابت لساعات وتطفي نفسها لما يخلص الزيت.",
+ m:["جرّة زجاجية","ماء","زيت طبخ","فتيل","قطعة فلين أو ألمنيوم تعوّم الفتيل"],
+ st:["املأ الجرّة ماء لثلثيها.","صبّ طبقة زيت فوق الماء.","ثبّت الفتيل في العوامة.","حط العوامة على سطح الزيت وولّع الفتيل."],
+ tip:"الماء تحت يحمي القاعدة، فتطفي الشمعة لحالها لما ينتهي الزيت.",
+ v:[V("rmVo_cRtk04","Oil and Water Candle That Burns for 5+ Hours.",899243)]},
+{ch:"sg",c:"gear",t:"صابون مقسّم ومغسلة في 5 دقائق",s:"تبشر الصابون وتعجنه بالماء في قالب صغير، فيطلع لك صابون مقسّم حصص، ومعه قارورة مثقوبة للغسيل.",
+ m:["قطعة صابون","مبشرة","قالب ثلج","قارورة ماء","مسمار"],
+ st:["ابشر الصابون واعجنه بشوي ماء.","عبّه في قالب الثلج وخله يجمد.","اثقب قارورة ثقب صغير قرب القاع وعلّقها.","افتح الغطاء شوي ليسيل الماء، وسكّره ليوقف."],
+ v:[V("THp3g8ZcSPQ","DIY Portion Soap & Handwashing Station in 5 Minutes!",8097048)]},
+{ch:"sg",c:"gear",t:"غسل الأواني بدون صابون",s:"الرماد والرمل مع حزمة عشب يشيلون الدهون والسواد من القدر بدون مواد كيميائية.",
+ m:["رماد بارد من النار","رمل أو تراب ناعم","حزمة عشب","ماء"],
+ st:["بلّل القدر شوي.","رش فيه رماد أو رمل.","افركه بحزمة العشب.","اشطفه بالماء."],
+ tip:"الرماد فيه مادة قلوية تذيب الدهون مثل الصابون.",
+ v:[V("Isea7eI_4DA","How to Clean Dishes in the Wild Without Chemicals.",2192782)]},
+{ch:"sg",c:"gear",t:"دخان فطر الأشجار يطرد البعوض",s:"فطر الصوفان (الفطر الذي ينمو على جذوع الشجر) يشتعل ببطء ويدخّن، فتعلّقه في علبة قريب منك يطرد البعوض.",
+ m:["فطر الصوفان الجاف","علبة معدنية صغيرة مثقوبة","سلك أو حبل"],
+ st:["اقطع قطعة من الفطر الجاف.","ولّع طرفها حتى تبدأ تجمر بدون لهب.","حطها في العلبة المثقوبة.","علّق العلبة قريب منك أو اربطها بحذائك."],
+ w:"لا تقربه من وجهك وانتبه للأعشاب اليابسة.",
+ v:[V("-O3uTgjYtOQ","The Best Natural Mosquito Repellent in the Wild.",7179292),V("lM1PVZxRqBw","The 1,000-Year-Old Way to Beat Mosquitoes.",2307540)]},
+{ch:"sg",c:"gear",t:"حمّام بسيط في المخيّم",s:"حفرة صغيرة بعيدة عن الماء، وعصا تعلّق فيها لفة المناديل، وتراب تردمه بعد الاستخدام.",
+ m:["مجرفة صغيرة","عصا","لفة مناديل","كيس للنفايات"],
+ st:["اختر مكان بعيد 60 متر عن الماء والمخيّم.","احفر حفرة بعمق 15–20 سم.","اغرس عصا جنبها وعلّق فيها لفة المناديل.","ردم الحفرة بالتراب بعد كل استخدام."],
+ v:[V("_qFP2LoqjD0","A Smart Camp Toilet Setup That Actually Works",4229844)]},
+/* ===== SAFETY / INFO ===== */
+{c:"safety",t:"طرق الإشعال الكيميائية",s:"عدة مقاطع في القناة تعتمد على مواد كيميائية مؤكسدة (مثل خلطات البوتاسيوم مع الجليسرين أو السكر) لإشعال النار. هذي من أكثر مقاطع القناة مشاهدة، لكن ما ننصح بتجربتها.",
+ m:[],
+ st:["هذي المواد مؤكسدات قوية وتتفاعل بشكل عنيف وأحيانًا غير متوقّع.","حملها في شنطة مع مواد ثانية ممكن يسبب اشتعال ذاتي.","بعضها محظور النقل أو البيع في عدة دول.","الطرق الطبيعية في قسم «إشعال النار» أأمن وأضمن."],
+ w:"الكتيّب ما يشرح خطوات هذي الطرق عمدًا. اكتفِ بالمشعلات الطبيعية والولاعة وقضيب الإشعال.",
+ v:[V("9XNedFfDjsY","The EASIEST Way to Start a Fire in Harsh Conditions",46359533),V("qeqSzF8Bgao","Don’t Go Camping Until You Learn These",22241253),V("J94Hc8zXMTA","Amazing Outdoor Skills You Should Know!",1238325)]},
+{c:"safety",t:"قواعد عامة للنار في البر",s:"خلاصة ما يتكرّر في مقاطع القناة، مع أساسيات السلامة.",
+ m:["ماء أو تراب للإطفاء","قفاز","مكان مكشوف"],
+ st:["اختر مكان بعيد عن الشجر والعشب اليابس، واحمِ النار بحلقة حجارة.","جهّز كل المواد قبل الإشعال: مشعل، أعواد رفيعة، متوسطة، ثم حطب.","لا تترك النار بدون مراقبة.","اطفِ النار بالماء وحرّك الجمر بعصا، وكرّر لين يبرد تمامًا.","التزم بأنظمة المحميات والمناطق اللي تمنع إشعال النار."],
+ v:[],key:"rules"}
+];
+
+/* ---------- App ---------- */
+let favs=[];try{favs=JSON.parse(localStorage.getItem("kutayyib-favs")||"[]")}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem("kutayyib-favs",JSON.stringify(favs))}catch(e){}};
+TIPS.forEach((t,i)=>{t.i=i+1;t.ch=t.ch||'sk';t.key=t.key||t.v[0].id;t.max=t.v.length?Math.max(...t.v.map(x=>x.v)):0});
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+" مليون":n>=1e3?Math.round(n/1e3)+" ألف":String(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cat="all",q="";
+
+function stats(){
+  const vids=new Set();TIPS.forEach(t=>t.v.forEach(v=>vids.add(v.id)));
+  const tot=[...new Set(TIPS.flatMap(t=>t.v.map(v=>v.id+"|"+v.v)))].reduce((a,s)=>a+ +s.split("|")[1],0);
+  document.getElementById("stats").innerHTML=
+   `<div class="stat"><b>${TIPS.length}</b><small>نصيحة مشروحة</small></div>
+    <div class="stat"><b>${vids.size}</b><small>مقطع مرجعي</small></div>
+    <div class="stat"><b>${CATS.length}</b><small>أقسام</small></div>
+    <div class="stat"><b>+${fmt(tot)}</b><small>مشاهدة للمقاطع</small></div>`;
+}
+function chips(){
+  const n=id=>id==="all"?TIPS.length:id==="fav"?favs.length:CH[id]?TIPS.filter(t=>t.ch===id).length:TIPS.filter(t=>t.c===id).length;
+  const list=[{id:"all",name:"الكل",ic:"📖"},{id:"fav",name:"المحفوظة",ic:"★"},...CATS,{id:"sk",name:"Serkan",ic:"▶"},{id:"sg",name:"Sergio",ic:"▶"}];
+  document.getElementById("chips").innerHTML=list.map(c=>`<button class="chip ${cat===c.id?"on":""}" data-c="${c.id}">${c.ic} ${c.name} <span class="n">${n(c.id)}</span></button>`).join("");
+}
+function match(t){
+  if(cat==="fav"&&!favs.includes(t.key))return false;
+  if(CH[cat]){if(t.ch!==cat)return false}else if(cat!=="all"&&cat!=="fav"&&t.c!==cat)return false;
+  if(!q)return true;
+  const hay=(t.t+" "+t.s+" "+t.m.join(" ")+" "+t.st.join(" ")+" "+t.v.map(v=>v.t).join(" ")).toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
+function card(t){
+  const f=favs.includes(t.key);
+  return `<article class="card" data-k="${t.key}">
+   <div class="top"><span class="num">#${String(t.i).padStart(2,"0")}</span><button class="fav ${f?"on":""}" data-f="${t.key}" aria-label="حفظ">${f?"★":"☆"}</button></div>
+   ${HAVE.has(t.key)?`<img class="thumb" loading="lazy" src="img/${t.key}_t.jpg" alt="">`:""}
+   <h3>${esc(t.t)}</h3><p>${esc(t.s)}</p>
+   <div class="meta">${t.max?`<span class="pill ${t.max>=5e6?"hot":""}">▶ ${fmt(t.max)} مشاهدة</span>`:""}<span class="pill">${t.st.length} خطوات</span>${t.v.length>1?`<span class="pill">${t.v.length} مقاطع</span>`:""}${t.w?`<span class="pill warn">تنبيه</span>`:""}<span class="pill ch">${CH[t.ch].n}</span></div>
+  </article>`;
+}
+function render(){
+  chips();
+  const el=document.getElementById("list");
+  const shown=TIPS.filter(match);
+  if(!shown.length){el.innerHTML=`<div class="empty">ما فيه نتائج${cat==="fav"?" — احفظ نصائحك بالنجمة ☆":""}</div>`;return}
+  const groups=(cat==="all"||cat==="fav"||q||CH[cat])?CATS:CATS.filter(c=>c.id===cat);
+  el.innerHTML=groups.map(c=>{
+    const ts=shown.filter(t=>t.c===c.id);if(!ts.length)return"";
+    return `<section><div class="sec-h"><div class="ic ${c.cls}">${c.ic}</div><div><h2>${c.name}</h2><p>${c.desc}</p></div></div><div class="grid">${ts.map(card).join("")}</div></section>`;
+  }).join("");
+}
+function open(k){
+  const t=TIPS.find(x=>x.key===k);const c=CATS.find(x=>x.id===t.c);
+  document.getElementById("sheet").innerHTML=`
+   <div class="sh-head ${c.cls}"><button class="x" data-close>✕</button><span class="badge">${c.ic} ${c.name} · #${t.i}</span><h3>${esc(t.t)}</h3><p>${esc(t.s)}</p></div>
+   <div class="sh-body">
+    ${HAVE.has(t.key)?`<figure class="fig"><img src="img/${t.key}.jpg" alt="رسم توضيحي لخطوات ${esc(t.t)}"><figcaption>🎨 الرسم التوضيحي للخطوات (مرسوم بالذكاء الاصطناعي للتقريب، والمرجع هو المقطع)</figcaption></figure>`:""}
+    ${t.m.length?`<h4>🧰 الأدوات</h4><ul class="mats">${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+    <h4>${t.c==="safety"?"📌 النقاط":"🪜 الطريقة"}</h4><ol class="steps">${t.st.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    ${t.tip?`<div class="box tip">💡 ${esc(t.tip)}</div>`:""}
+    ${t.w?`<div class="box warn">⚠️ ${esc(t.w)}</div>`:""}
+    ${t.v.length?`<h4>▶️ ارجع للمقطع</h4>`:""}
+    <div class="vids">${t.v.map(v=>`<a class="vid" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener" data-play="${v.id}"><span class="pl">▶</span><div><b>${esc(v.t)}</b><small>${fmt(v.v)} مشاهدة</small></div><span class="go">${window.EMBED?"▶ شغّل":"شاهد"}</span></a>`).join("")}</div>
+   </div>`;
+  document.getElementById("ov").classList.add("show");
+  document.getElementById("sheet").scrollTop=0;
+}
+function play(id){document.getElementById("pvf").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="مقطع يوتيوب"></iframe>`;document.getElementById("pvyt").href="https://www.youtube.com/shorts/"+id;document.getElementById("pv").classList.add("show")}
+function stop(){document.getElementById("pvf").innerHTML="";document.getElementById("pv").classList.remove("show")}
+document.addEventListener("click",e=>{
+  const pl=e.target.closest("[data-play]");if(pl&&window.EMBED){e.preventDefault();play(pl.dataset.play);return}
+  if(e.target.closest("[data-pvclose]")||e.target.id==="pv"){stop();return}
+  const f=e.target.closest("[data-f]");
+  if(f){e.stopPropagation();const k=f.dataset.f;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];saveFavs();render();return}
+  const ch=e.target.closest("[data-c]");if(ch){cat=ch.dataset.c;render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"});return}
+  const cd=e.target.closest(".card");if(cd){open(cd.dataset.k);return}
+  if(e.target.id==="ov"||e.target.closest("[data-close]"))document.getElementById("ov").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("pv").classList.contains("show")){stop();return}if(e.key==="Escape")document.getElementById("ov").classList.remove("show")});
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+stats();render();
+addEventListener("claude:export",e=>e.detail.setRows("#list",TIPS.map(t=>({"#":t.i,"القسم":CATS.find(c=>c.id===t.c).name,"النصيحة":t.t,"الوصف":t.s,"الأدوات":t.m.join("، "),"الخطوات":t.st.map((x,i)=>(i+1)+". "+x).join(" "),"ملاحظة":(t.tip||"")+" "+(t.w||""),"القناة":CH[t.ch].n,"الروابط":t.v.map(v=>"https://www.youtube.com/shorts/"+v.id).join(" ")}))));
+</script>
+</body>
+</html>

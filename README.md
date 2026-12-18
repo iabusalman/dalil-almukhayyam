@@ -1,1 +1,3 @@
-# dalil-almukhayyam
+# دليل المخيّم
+
+كتيّب تفاعلي عربي لنصائح التخييم والنجاة، مستقى من قناتي Serkan Doğada و Sergio Outdoors على يوتيوب.
